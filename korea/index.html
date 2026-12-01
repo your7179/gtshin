@@ -1,17 +1,49 @@
 ---
 layout: default
-title: "韓国の話"
-description: "韓国の農村の四季の暮らしと、江原道華川（ファチョン）の旅のご案内。日本との違いや、行き方、おすすめの季節もご紹介します。"
+title: "韓国の話（日韓対訳）"
+description: "韓国の農村の四季の暮らしと、江原道華川（ファチョン）の旅のご案内を、日本語と韓国語の対訳でお届けします。韓国語の勉強にも。行き方やおすすめの季節もご紹介します。"
 permalink: /korea/
 ---
+<style>
+  /* style.cssが更新されなくても効くよう、ここに記述 */
+  .ko-guide {
+    margin: 0 0 28px; padding: 14px 16px; background: #fff;
+    border-left: 4px solid #A8813A; border-radius: 2px;
+    font-size: .92rem; line-height: 1.8;
+  }
+  .ko-guide p { margin: 0 0 .4em; }
+  .ko-guide p:last-child { margin: 0; color: #6b655d; font-size: .85rem; }
+  .post-list.is-folded .post-card:nth-child(n+13) { display: none; }
+  .more-wrap { text-align: center; margin: 24px 0 0; }
+  .more-wrap .btn { cursor: pointer; border: 1px solid #1F3A5F; background: #fff; color: #1F3A5F; font: inherit; padding: 10px 28px; border-radius: 3px; }
+  .more-wrap .btn:hover { background: #1F3A5F; color: #fff; }
+</style>
 <div class="container">
   <header class="category-header">
-    <h1>韓国の話</h1>
+    <h1>韓国の話（日韓対訳）</h1>
   </header>
   <div class="category-intro">
     <p>私が暮らす江原道・華川（ファチョン）は、ソウルから北東へ車で二時間ほどの、山と湖に囲まれた小さな町です。ここでは、キムジャン（冬に向けたキムチ漬け）や味噌・醤油づくりといった韓国の農村の四季の暮らしと、華川の見どころをご紹介します。</p>
     <p>日本から訪れる方のために、行き方やおすすめの季節、日本と違うところも、できるだけ添えてお伝えします。</p>
   </div>
+  <div class="ko-guide">
+    <p>このページのお話は、日本語と韓国語の対訳です。韓国語を勉強している方は、記事の上にある「韓国語も表示する」ボタンを押すと、日本語の文の下に同じ意味の韓国語の文が表示されます。記事の最後には「今日の韓国語」もあります。</p>
+    <p>※ カタカナの読みは目安です。実際の発音とは少し違うことがあります。</p>
+  </div>
   {% assign posts = site.categories.korea %}
   {% include post-list.html posts=posts %}
+  {% if posts.size > 12 %}
+  <p class="more-wrap"><button type="button" class="btn" id="more-btn">もっと見る</button></p>
+  <script>
+    (function () {
+      var list = document.querySelector('.post-list');
+      var btn = document.getElementById('more-btn');
+      list.classList.add('is-folded');
+      btn.addEventListener('click', function () {
+        list.classList.remove('is-folded');
+        btn.parentNode.removeChild(btn);
+      });
+    })();
+  </script>
+  {% endif %}
 </div>
