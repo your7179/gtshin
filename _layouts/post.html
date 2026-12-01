@@ -28,6 +28,66 @@ layout: default
     </p>
   </header>
 
+  {% if page.bilingual %}
+  <style>
+    /* 日韓対訳(韓国の話)専用。style.cssが更新されなくても効くよう、ここに記述 */
+    .post-content .ko { display: none; }
+    .show-ko .post-content .ko {
+      display: block; margin: -0.9em 0 1.6em; padding: .2em 0 .2em .9em;
+      border-left: 3px solid #A8813A; color: #1F3A5F; font-size: .95em; line-height: 1.8;
+      font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+    .post-content .ko-inline {
+      display: inline-block; margin-left: .5em; font-size: .6em; font-weight: normal; color: #A8813A;
+      font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+    .ko-toggle-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+      margin: 0 0 28px; padding: 12px 14px; background: #fff; border: 1px solid #e6dfd0; border-radius: 4px;
+      font-family: "Noto Sans JP", sans-serif; font-size: .85rem; color: #6b655d;
+    }
+    .ko-toggle {
+      cursor: pointer; font: inherit; font-size: .9rem; color: #fff; background: #B5493A;
+      border: 0; border-radius: 3px; padding: 8px 16px;
+    }
+    .ko-toggle[aria-pressed="true"] { background: #1F3A5F; }
+    .kotoba {
+      margin: 2.4em 0; padding: 18px 20px; background: #fff;
+      border: 1px solid #A8813A; border-top: 4px solid #A8813A; border-radius: 4px;
+    }
+    .kotoba-title { margin: 0 0 .8em; font-family: "Noto Sans JP", sans-serif; font-weight: 700; color: #1F3A5F; }
+    .kotoba dl { margin: 0; }
+    .kotoba dt {
+      margin-top: .9em; font-size: 1.15em; font-weight: 700; color: #2E2B28;
+      font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+    .kotoba dt:first-child { margin-top: 0; }
+    .kotoba dd { margin: .1em 0 0; font-size: .95em; }
+    .kotoba .yomi { color: #B5493A; margin-right: .8em; }
+  </style>
+  <div class="ko-toggle-bar">
+    <button type="button" class="ko-toggle" aria-pressed="false">韓国語も表示する</button>
+    <span>日本語の文の下に、同じ意味の韓国語の文が表示されます。</span>
+  </div>
+  <script>
+    (function () {
+      var btn = document.querySelector('.ko-toggle');
+      var art = document.querySelector('article.post');
+      function set(on) {
+        art.classList.toggle('show-ko', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.textContent = on ? '韓国語を隠す' : '韓国語も表示する';
+      }
+      try { if (localStorage.getItem('showKo') === '1') set(true); } catch (e) {}
+      btn.addEventListener('click', function () {
+        var on = !art.classList.contains('show-ko');
+        set(on);
+        try { localStorage.setItem('showKo', on ? '1' : '0'); } catch (e) {}
+      });
+    })();
+  </script>
+  {% endif %}
+
   <div class="post-content prose" itemprop="articleBody">
     {{ content }}
   </div>
