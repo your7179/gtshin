@@ -1,1 +1,61 @@
+# 사이트가 새로 빌드될 때마다 최근 2일 안에 올라온 글 주소를
+# IndexNow(빙·네이버·Yandex 등이 함께 쓰는 알림 창구)에 자동으로 알린다.
+# 운영자는 손댈 것이 없다. Actions 탭에서 실행 기록만 확인하면 된다.
+name: IndexNow notify
 
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:   # Actions 탭에서 손으로 실행할 수도 있다
+
+jobs:
+  notify:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit recent URLs to IndexNow
+        env:
+          SITE: "https://gtshin.com"
+          KEY: "1cb34d32d5a00d66faf13f538379faa6"
+          DAYS: "2"
+        run: |
+          python3 - <<'PY'
+          import os, json, re, urllib.request, datetime
+          site, key, days = os.environ["SITE"], os.environ["KEY"], int(os.environ["DAYS"])
+          import time; time.sleep(60)
+          xml = urllib.request.urlopen(site + "/sitemap.xml?t=" + str(int(time.time())), timeout=30).read().decode("utf-8")
+          now = datetime.datetime.now(datetime.timezone.utc)
+          urls = []
+          for block in re.findall(r"<url>(.*?)</url>", xml, re.S):
+              loc = re.search(r"<loc>(.*?)</loc>", block).group(1).strip()
+              if "naver" in loc:
+                  continue
+              m = re.search(r"<lastmod>(.*?)</lastmod>", block)
+              if m:
+                  t = datetime.datetime.fromisoformat(m.group(1).strip())
+                  if (now - t).days < days:
+                      urls.append(loc)
+          # 새 글이 있으면 첫 화면과 해당 메뉴 페이지도 함께 알린다
+          if urls:
+              extra = {site + "/"}
+              for u in urls:
+                  parts = u.replace(site, "").strip("/").split("/")
+                  if parts and parts[0]:
+                      extra.add(f"{site}/{parts[0]}/")
+              urls = sorted(set(urls) | extra)
+          print("submit:", len(urls))
+          for u in urls: print(" ", u)
+          if not urls:
+              raise SystemExit(0)
+          body = json.dumps({
+              "host": "gtshin.com",
+              "key": key,
+              "keyLocation": f"{site}/{key}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("IndexNow response:", r.status)
+          PY
