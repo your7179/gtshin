@@ -64,6 +64,10 @@ feed:
 
 defaults:
   - scope:
+      path: "naver348e0759056d4b1f4436b37cb2aa7459.html"
+    values:
+      sitemap: false   # 네이버 소유 확인 파일은 사이트맵에서 뺀다
+  - scope:
       path: ""
       type: posts
     values:
