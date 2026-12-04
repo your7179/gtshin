@@ -13,7 +13,7 @@ permalink: /korea/
   }
   .ko-guide p { margin: 0 0 .4em; }
   .ko-guide p:last-child { margin: 0; color: #6b655d; font-size: .85rem; }
-  .post-list.is-folded .post-card:nth-child(n+13) { display: none; }
+  .post-list.is-folded > li:nth-child(n+14) { display: none; }
   .more-wrap { text-align: center; margin: 24px 0 0; }
   .more-wrap .btn { cursor: pointer; border: 1px solid #1F3A5F; background: #fff; color: #1F3A5F; font: inherit; padding: 10px 28px; border-radius: 3px; }
   .more-wrap .btn:hover { background: #1F3A5F; color: #fff; }
@@ -30,8 +30,10 @@ permalink: /korea/
     <p>このページのお話は、日本語と韓国語の対訳です。韓国語を勉強している方は、記事の上にある「韓国語も表示する」ボタンを押すと、日本語の文の下に同じ意味の韓国語の文が表示されます。記事の最後には「今日の韓国語」もあります。</p>
     <p>※ カタカナの読みは目安です。実際の発音とは少し違うことがあります。</p>
   </div>
+  {% include ad.html type="display" %}
+
   {% assign posts = site.categories.korea %}
-  {% include post-list.html posts=posts %}
+  {% include post-list.html posts=posts infeed=6 infeed_max=1 %}
   {% if posts.size > 12 %}
   <p class="more-wrap"><button type="button" class="btn" id="more-btn">もっと見る</button></p>
   <script>
@@ -46,4 +48,6 @@ permalink: /korea/
     })();
   </script>
   {% endif %}
+
+  {% include ad.html type="multiplex" %}
 </div>
