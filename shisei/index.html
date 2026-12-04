@@ -14,8 +14,12 @@ permalink: /shisei/
     <p>このシリーズは、拙著『死が人生に投げかける最後の問い』（韓国語）をもとに、死への不安の正体、死後の世界をめぐる昔からの問い、二人の案内人――ラムサとマイケル・ニュートン――が語る死の話、そして「残りの人生をどう生きるか」を、終活を考える皆さまと一緒に考えていきます。</p>
     <p>※ここで紹介する考え方は、信じることをおすすめするものではありません。科学で確かめられていない話も含まれます。一つの見方として、ご自身の答えを探す手がかりにしていただければ幸いです。</p>
   </div>
+  {% include ad.html type="display" %}
+
   {% assign posts = site.categories.shisei %}
-  {% include post-list.html posts=posts %}
+  {% include post-list.html posts=posts infeed=6 %}
+
+  {% include ad.html type="multiplex" %}
 </div>
 <style>
   .category-sub { color: #6B655E; margin: -8px 0 0; font-size: .95em; letter-spacing: .08em; }
