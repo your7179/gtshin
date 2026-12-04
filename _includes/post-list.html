@@ -1,5 +1,12 @@
-{% comment %} 記事一覧。include.posts に記事の配列を渡す {% endcomment %}
+{% comment %}
+  記事一覧。include.posts に記事の配列を渡す。
+  include.infeed に数字を渡すと、その件数ごとにインフィード広告を1つ入れる(最大 infeed_max 個、既定3。最後の記事の後には入れない)。
+  例: include post-list.html posts=posts infeed=6
+{% endcomment %}
 {% if include.posts and include.posts.size > 0 %}
+{% assign every = include.infeed | plus: 0 %}
+{% assign ad_max = include.infeed_max | default: 3 | plus: 0 %}
+{% assign ad_count = 0 %}
 <ul class="post-list">
   {% for post in include.posts %}
   {% assign cat = post.categories | first %}
@@ -14,8 +21,21 @@
       </div>
     </a>
   </li>
+  {% if every > 0 and ad_count < ad_max and forloop.last == false %}
+    {% assign rest = forloop.index | modulo: every %}
+    {% if rest == 0 %}
+  <li class="post-card post-card-ad">{% include ad.html type="infeed" %}</li>
+      {% assign ad_count = ad_count | plus: 1 %}
+    {% endif %}
+  {% endif %}
   {% endfor %}
 </ul>
+{% if every > 0 %}
+<style>
+  .post-card-ad { list-style: none; }
+  .post-card-ad .ad-slot { margin: 0; }
+</style>
+{% endif %}
 {% else %}
 <p class="empty-note">記事は準備中です。もうしばらくお待ちください。</p>
 {% endif %}

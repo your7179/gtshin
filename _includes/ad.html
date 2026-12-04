@@ -4,9 +4,28 @@
     include ad.html                  → 記事内広告(in-article)  ※基本
     include ad.html type="display"   → ディスプレイ広告(文章の途中用)
     include ad.html type="multiplex" → 関連コンテンツ(マルチプレックス)
+    include ad.html type="infeed"    → インフィード広告(記事一覧の間用。画面幅でスマホ用/PC用を自動選択)
   adsbygoogle.js は _layouts/default.html の <head> で一度だけ読み込みます。
 {% endcomment %}
 {% if site.google_adsense and site.google_adsense != "" %}
+{% if include.type == "infeed" %}
+<div class="ad-slot ad-infeed">
+  <p class="ad-label">スポンサーリンク</p>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-format="fluid"
+       data-ad-client="{{ site.google_adsense }}"></ins>
+  <script>
+    (function () {
+      var ins = document.currentScript.previousElementSibling;
+      var pc = window.innerWidth >= 600;
+      ins.setAttribute('data-ad-slot', pc ? '4057739354' : '4675852303');
+      ins.setAttribute('data-ad-layout-key', pc ? '-gp-8+2c-en+n9' : '-fx+b+11-k3+10q');
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    })();
+  </script>
+</div>
+{% else %}
 <div class="ad-slot">
   <p class="ad-label">スポンサーリンク</p>
   {% if include.type == "display" %}
@@ -32,4 +51,5 @@
   {% endif %}
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
+{% endif %}
 {% endif %}
