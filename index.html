@@ -81,11 +81,13 @@ image: /images/hero-parho.jpg
 
   <h2 class="section-heading">新しいお話</h2>
   {% assign latest = site.posts | slice: 0, 6 %}
-  {% include post-list.html posts=latest %}
+  {% include post-list.html posts=latest infeed=3 %}
   <p class="more-links">
     <a class="btn" href="{{ '/hannya/' | relative_url }}">般若心経の記事一覧</a>
     <a class="btn" href="{{ '/kannon/' | relative_url }}">観音さまの記事一覧</a>
     <a class="btn" href="{{ '/shisei/' | relative_url }}">死から見つめる人生の一覧</a>
     <a class="btn" href="{{ '/korea/' | relative_url }}">韓国の話の一覧</a>
   </p>
+
+  {% include ad.html type="multiplex" %}
 </div>
