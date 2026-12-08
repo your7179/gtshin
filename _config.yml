@@ -41,7 +41,7 @@ category_names:
 google_adsense: "ca-pub-7561835518208341"
 
 # Googleアナリティクスを使う場合は測定ID(G-XXXXXXX)を入れる
-google_analytics: ""
+google_analytics: "G-GQC7JZHPRB"
 
 # 記事のURL: https://gtshin.com/hannya/hannya-01/
 permalink: /:categories/:slug/
